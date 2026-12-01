@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Getting to 66: NZ election 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --ink:#18212B; --muted:#5A6572; --rule:#D5DCE1; --track:#E4E9EC;
+  --tpm:#8C1C2B; --grn:#2E8540; --lab:#D2291E; --top:#14A19C; --nat:#1F4E9A; --act:#F2C200; --nzf:#1D1D1F;
+  --line:#18212B;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121820; --surface:#1A222C; --ink:#E8EDF1; --muted:#9AA6B2; --rule:#2C3743; --track:#26303B;
+    --tpm:#C0394B; --grn:#47A85C; --lab:#EE4B3F; --top:#2CC3BD; --nat:#4F7FD0; --act:#F2C200; --nzf:#C9CED4;
+    --line:#E8EDF1; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121820; --surface:#1A222C; --ink:#E8EDF1; --muted:#9AA6B2; --rule:#2C3743; --track:#26303B;
+  --tpm:#C0394B; --grn:#47A85C; --lab:#EE4B3F; --top:#2CC3BD; --nat:#4F7FD0; --act:#F2C200; --nzf:#C9CED4;
+  --line:#E8EDF1; color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.55}
+main{max-width:62rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1,h2,h3{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:800;letter-spacing:-0.02em}
+.title-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem}
+.byline{color:var(--muted);font-size:clamp(1.3rem,2.6vw,1.75rem);font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;font-weight:500}
+.byline a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+h2{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:700;margin-bottom:.75rem}
+p{margin:.6rem 0;max-width:42rem}
+.lede{font-size:1.2rem;color:var(--muted);max-width:none}
+section{margin-top:3.5rem}
+
+/* Results row: chamber left, table right */
+.results-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem;align-items:center;margin-top:1.25rem}
+.results-grid table{min-width:0}
+.results-grid .minibar{min-width:3.5rem}
+@media (max-width:52rem){.results-grid{grid-template-columns:1fr}}
+
+/* Hemicycle */
+.chamber{position:relative;margin:0 auto;max-width:46rem}
+.chamber svg{display:block;width:100%;height:auto}
+.chamber-count{position:absolute;left:0;right:0;bottom:0;text-align:center}
+.chamber-count strong{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(2.4rem,6vw,3.6rem);font-weight:800;line-height:1}
+.chamber-count span{color:var(--muted)}
+
+.legend{display:flex;flex-wrap:wrap;gap:.5rem .9rem;justify-content:center;margin-top:1.25rem;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:.4rem;font-size:.95rem}
+.dot{width:.8rem;height:.8rem;border-radius:50%;flex:none}
+
+/* Party marks */
+.mark{display:inline-flex;align-items:center;justify-content:center;min-width:2.6rem;height:1.9rem;padding:0 .5rem;border-radius:.35rem;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:.85rem;color:#fff;letter-spacing:.01em}
+.mark.act{color:#18212B}
+:root[data-theme="dark"] .mark.nzf{color:#121820}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mark.nzf{color:#121820}}
+
+/* Results table */
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--rule);border-radius:.6rem}
+table{border-collapse:collapse;width:100%;min-width:30rem}
+th,td{text-align:left;padding:.7rem 1rem;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{font-weight:700;color:var(--muted);font-size:.9rem}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pname{display:flex;align-items:center;gap:.75rem}
+.minibar{height:.55rem;border-radius:.3rem;background:var(--track);position:relative;min-width:8rem}
+.minibar i{position:absolute;inset:0 auto 0 0;border-radius:.3rem}
+tfoot td{font-weight:700;border-top:2px solid var(--rule);border-bottom:none}
+
+/* Majority explainer */
+.explain{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1rem}
+.explain div{border-left:3px solid var(--line);padding-left:1rem}
+.explain h3{font-size:1.15rem;margin-bottom:.3rem}
+.explain p{margin:0;color:var(--muted)}
+
+/* Combinations */
+.combo-list{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.75rem}
+.seat-row{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1rem;align-items:start;padding-top:.75rem;border-top:1px solid var(--rule)}
+.seat-row:first-child{border-top:none;padding-top:0}
+.seat-num{padding-top:.6rem;font-variant-numeric:tabular-nums}
+.seat-num b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:2.2rem;font-weight:800;line-height:1}
+.seat-num span{color:var(--muted);font-size:.9rem}
+.seat-combos{display:grid;gap:.75rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:40rem){.seat-combos{grid-template-columns:1fr}.seat-row{grid-template-columns:4rem minmax(0,1fr)}}
+.combo{background:var(--surface);border:1px solid var(--rule);border-radius:.6rem;padding:1rem 1.1rem}
+.combo.talks{border:2px solid var(--line)}
+.combo-head{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;justify-content:space-between}
+.marks{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.marks .plus{color:var(--muted);font-weight:700}
+.tally{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tally b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.5rem;font-weight:800}
+.tally span{color:var(--muted);font-size:.9rem;margin-left:.35rem}
+.status{display:inline-block;margin-top:.5rem;font-size:.9rem;font-weight:700}
+.bar{position:relative;display:flex;height:.9rem;margin-top:.8rem;border-radius:.25rem;background:var(--track)}
+.bar i{display:block;height:100%}
+.bar i:first-child{border-radius:.25rem 0 0 .25rem}
+.bar .maj{position:absolute;top:-.3rem;bottom:-.3rem;width:2px;background:var(--line)}
+.names{margin:.6rem 0 0;color:var(--muted);font-size:.95rem}
+
+.short .combo{opacity:.85}
+.short .tally b{color:var(--muted)}
+
+footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+footer p{max-width:none}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:30rem){ main{padding-top:1.75rem} th,td{padding:.6rem .7rem} }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="title-row"><h1>Getting to 66</h1><span class="byline">by <a href="https://oventi.org/" target="_blank" rel="noopener">oventi</a></span></div>
+    <p class="lede">Aotearoa’s 7 November 2026 election left no bloc with a majority. Here are the official results along with every combination of parties that adds up to a majority and can form a government.</p>
+  </header>
+
+  <section aria-labelledby="results">
+    <h2 id="results">Final results</h2>
+    <div class="results-grid">
+    <div class="chamber-col">
+      <div class="chamber" aria-hidden="true">
+        <svg id="hemi" viewBox="0 0 400 215"></svg>
+        <div class="chamber-count"><strong>130</strong><span>seats · 66 for a majority</span></div>
+      </div>
+      <ul class="legend" id="legend"></ul>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Party</th><th class="num">Seats</th></tr></thead>
+        <tbody id="results-body"></tbody>
+        <tfoot><tr><td>Total</td><td class="num">130</td></tr></tfoot>
+      </table>
+    </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="combos">
+    <h2 id="combos">How to reach 66</h2>
+    <p style="max-width:none">There are 11 core combinations that can form a government. This is arithmetic only; many of these would bring together parties that oppose each other or have ruled each other out.</p>
+    <ol class="combo-list" id="combo-list"></ol>
+  </section>
+
+  <footer>
+    <p>Sources: New Zealand Electoral Commission official results (27 November 2026).</p>
+    <p>© 2026 <a href="https://oventi.org/" target="_blank" rel="noopener">oventi</a></p>
+  </footer>
+</main>
+
+<script>
+const P = {
+  tpm:{name:"Te Pāti Māori", short:"TPM", seats:5},
+  grn:{name:"Green", short:"GRN", seats:17},
+  lab:{name:"Labour", short:"LAB", seats:36},
+  top:{name:"Opportunity", short:"TOP", seats:7},
+  nat:{name:"National", short:"NAT", seats:40},
+  act:{name:"ACT", short:"ACT", seats:13},
+  nzf:{name:"NZ First", short:"NZF", seats:12}
+};
+const ORDER = ["tpm","grn","lab","top","nat","act","nzf"]; // left to right across the chamber
+const TOTAL = 130, MAJ = 66;
+const col = k => `var(--${k})`;
+const mark = k => `<span class="mark ${k}" style="background:${col(k)}" title="${P[k].name}">${P[k].short}</span>`;
+
+// Hemicycle
+(function(){
+  const svg = document.getElementById("hemi");
+  const rows = 7, rIn = 82, rOut = 190, cx = 200, cy = 200;
+  const radii = Array.from({length:rows},(_,i)=> rIn + (rOut-rIn)*i/(rows-1));
+  const sum = radii.reduce((a,b)=>a+b,0);
+  let counts = radii.map(r => Math.round(TOTAL*r/sum));
+  let diff = TOTAL - counts.reduce((a,b)=>a+b,0);
+  for(let i=rows-1; diff!==0; i=(i-1+rows)%rows){ counts[i]+=Math.sign(diff); diff-=Math.sign(diff); }
+  const seats = [];
+  radii.forEach((r,i)=>{
+    const n = counts[i];
+    for(let j=0;j<n;j++){
+      const a = Math.PI - Math.PI*j/(n-1);
+      seats.push({a, x:cx + r*Math.cos(a), y:cy - r*Math.sin(a)});
+    }
+  });
+  seats.sort((s,t)=> t.a - s.a || 0);
+  let idx = 0, out = "";
+  ORDER.forEach(k=>{
+    for(let s=0;s<P[k].seats;s++){
+      const st = seats[idx++];
+      out += `<circle cx="${st.x.toFixed(1)}" cy="${st.y.toFixed(1)}" r="5.6" fill="${col(k)}"/>`;
+    }
+  });
+  svg.innerHTML = out;
+  document.getElementById("legend").innerHTML = ORDER.slice().sort((a,b)=>P[b].seats-P[a].seats).map(k=>
+    `<li><span class="dot" style="background:${col(k)}"></span>${P[k].name} ${P[k].seats}</li>`).join("");
+})();
+
+// Results table
+document.getElementById("results-body").innerHTML =
+  Object.keys(P).sort((a,b)=>P[b].seats-P[a].seats).map(k=>`
+    <tr>
+      <td><span class="pname">${mark(k)}${P[k].name}</span></td>
+      <td class="num">${P[k].seats}</td>
+    </tr>`).join("");
+
+// Combinations
+const COMBOS = [
+  {p:["nat","lab"]},
+  {p:["nat","act","nzf","top"], talks:true},
+  {p:["lab","grn","nzf","top"]},
+  {p:["nat","grn","act"]},
+  {p:["nat","act","nzf","tpm"]},
+  {p:["lab","grn","nzf","tpm"]},
+  {p:["nat","grn","nzf"]},
+  {p:["nat","grn","top","tpm"]},
+  {p:["lab","act","nzf","top"]},
+  {p:["lab","grn","act"]},
+  {p:["lab","act","nzf","tpm"]}
+];
+const SHORT = [
+  {p:["nat","act","nzf"], note:"The outgoing National–ACT–NZ First government."},
+  {p:["lab","grn","tpm","top"], note:"Labour’s bloc with Opportunity added."}
+];
+function render(list, el){
+  const bySeats = (a,b)=>P[b].seats-P[a].seats;
+  const total = c => c.p.reduce((a,k)=>a+P[k].seats,0);
+  list = list.map(c=>({...c, p:c.p.slice().sort(bySeats)})).sort((a,b)=>total(b)-total(a));
+  const groups = [];
+  list.forEach(c=>{
+    const n = total(c);
+    let g = groups.find(x=>x.n===n);
+    if(!g){ g={n, items:[]}; groups.push(g); }
+    g.items.push(c);
+  });
+  el.innerHTML = groups.map(g=>{
+    const diff = g.n - MAJ;
+    const rel = diff===0 ? "exactly 66" : "+"+diff+" over";
+    const cards = g.items.map(c=>`<div class="combo${c.talks?" talks":""}">
+        <div class="marks">${c.p.map(mark).join('<span class="plus">+</span>')}</div>
+        <p class="names">${c.p.map(k=>P[k].name).join(", ")}</p>
+      </div>`).join("");
+    return `<li class="seat-row">
+      <div class="seat-num"><b>${g.n}</b><span>${rel}</span></div>
+      <div class="seat-combos">${cards}</div>
+    </li>`;
+  }).join("");
+}
+render(COMBOS, document.getElementById("combo-list"));
+</script>
+</body>
+</html>
